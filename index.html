@@ -1,201 +1,708 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sumeet Sarangi – Creative Technologist & Artist</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sumeet Sarangi · Enterprise Agentic AI Architect</title>
+<meta name="description" content="Sumeet Sarangi — Enterprise Agentic AI Architect and Principal Engineer. 15+ years across RPA, Power Platform, Azure AI and multi-agent systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6;
+  --bg2:#f6f8fb;
+  --ink:#1b2333;
+  --ink2:#4a5568;
+  --ink3:#7b8699;
+  --accent:#2f6bff;
+  --accent2:#7a5cff;
+  --hl:#ffffff;
+  --sh:#c9d1de;
+  --glass:rgba(255,255,255,.55);
+  --glass-b:rgba(255,255,255,.85);
+  --r:22px;
+  --font:Calibri,"Carlito","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);font-size:18px;line-height:1.55;color:var(--ink);
+  background:var(--bg);
+  background-image:
+    radial-gradient(900px 600px at 8% -10%, rgba(47,107,255,.10), transparent 60%),
+    radial-gradient(800px 600px at 100% 20%, rgba(122,92,255,.09), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(0,190,200,.08), transparent 60%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:110px 0 30px}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em;line-height:1.1}
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+/* ---------- Ambient blobs (behind glass) ---------- */
+.blobs{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;pointer-events:none}
+.blob.b1{width:380px;height:380px;background:#b9ccff;top:10%;left:-120px;animation:float 18s ease-in-out infinite}
+.blob.b2{width:320px;height:320px;background:#d9ccff;top:55%;right:-100px;animation:float 22s ease-in-out infinite reverse}
+.blob.b3{width:260px;height:260px;background:#bff0ee;bottom:-80px;left:40%;animation:float 26s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+/* ---------- Surfaces ---------- */
+.neu{
+  background:var(--bg);border-radius:var(--r);
+  box-shadow:10px 10px 24px var(--sh),-10px -10px 24px var(--hl);
+}
+.neu-in{
+  background:var(--bg);border-radius:var(--r);
+  box-shadow:inset 6px 6px 14px var(--sh),inset -6px -6px 14px var(--hl);
+}
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--glass-b);border-radius:var(--r);
+  box-shadow:0 10px 40px -12px rgba(31,45,80,.18), inset 0 1px 0 rgba(255,255,255,.9);
+}
 
-  <style>
-    body { font-family: 'Inter', sans-serif; cursor: none; }
+/* ---------- Nav ---------- */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;width:max-content;max-width:calc(100% - 24px)}
+nav .logo{font-weight:700;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:10px}
+nav .logo .mono{width:34px;height:34px;font-size:15px;border-radius:11px}
+nav a.link{padding:8px 14px;border-radius:999px;font-size:16px;color:var(--ink2);transition:.25s}
+nav a.link:hover,nav a.link.on{color:var(--ink);background:rgba(255,255,255,.8);box-shadow:0 2px 8px rgba(31,45,80,.08)}
+@media (max-width:860px){nav a.link{display:none} nav a.link.cta{display:inline-block}}
 
-    /* NAVBAR SCROLL ANIMATION */
-    nav { transition: transform 0.4s ease; }
-    .nav-hidden { transform: translateY(-100%); }
+/* ---------- 3D icon tiles (original, CSS + SVG) ---------- */
+.i3d{
+  --c1:#5b8cff;--c2:#2a4fd6;
+  position:relative;flex:none;width:64px;height:64px;border-radius:20px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--c1),var(--c2));
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.55),
+    inset 0 -8px 14px rgba(0,0,0,.20),
+    inset 6px 0 12px rgba(255,255,255,.12),
+    0 14px 22px -8px color-mix(in srgb,var(--c2) 70%,transparent),
+    0 4px 6px rgba(20,30,60,.10);
+  transform:perspective(500px) rotateX(10deg) rotateY(-12deg);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.i3d::before{ /* glossy cap */
+  content:"";position:absolute;inset:3px 6px auto 6px;height:46%;border-radius:16px 16px 40% 40%/16px 16px 22px 22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.i3d::after{ /* contact shadow */
+  content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:10px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(20,30,60,.22),transparent);filter:blur(2px);z-index:-1}
+.i3d svg{width:54%;height:54%;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.28)) drop-shadow(0 -1px 0 rgba(255,255,255,.25));position:relative}
+.i3d svg .f{fill:#fff;stroke:none}
+.card:hover .i3d,.i3d:hover{transform:perspective(500px) rotateX(0) rotateY(0) translateY(-4px) scale(1.06)}
+.i3d.sm{width:44px;height:44px;border-radius:14px}
+.i3d.sm::before{border-radius:11px 11px 40% 40%/11px 11px 16px 16px}
+.i3d.xs{width:30px;height:30px;border-radius:10px;transform:perspective(300px) rotateX(8deg) rotateY(-8deg)}
+.i3d.xs::before{border-radius:8px 8px 40% 40%/8px 8px 10px 10px}
+.i3d.xs::after{bottom:-8px;height:6px}
+.mono{font-weight:700;color:#fff;text-shadow:0 2px 2px rgba(0,0,0,.25);font-size:20px;letter-spacing:.02em}
+.mono span{position:relative}
 
-    /* CUSTOM CURSOR */
-    .cursor {
-      position: fixed;
-      top: 0; left: 0;
-      width: 18px; height: 18px;
-      border-radius: 9999px;
-      background: rgba(99,102,241,0.9);
-      pointer-events: none;
-      mix-blend-mode: difference;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
-      transition: transform 0.15s ease;
-    }
+/* palettes */
+.p-blue{--c1:#6c9bff;--c2:#2a52e0}
+.p-violet{--c1:#a98bff;--c2:#6236e0}
+.p-teal{--c1:#4fe0cf;--c2:#0b9c9a}
+.p-orange{--c1:#ffbe6b;--c2:#f2711c}
+.p-pink{--c1:#ff8fc0;--c2:#d6327c}
+.p-green{--c1:#7be08a;--c2:#1f9e4a}
+.p-sky{--c1:#7fd6ff;--c2:#1e88d6}
+.p-slate{--c1:#8d9ab3;--c2:#3e4a63}
+.p-gold{--c1:#ffe08a;--c2:#d99a0b}
+.p-red{--c1:#ff9a8a;--c2:#d6402c}
 
-    /* DISABLE CUSTOM CURSOR ON TOUCH DEVICES */
-    @media (hover: none) and (pointer: coarse) {
-      body { cursor: auto; }
-      .cursor { display: none; }
-    }
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;font-size:15px;color:var(--ink2)}
+.dot{width:10px;height:10px;border-radius:50%;background:#20c26b;box-shadow:0 0 0 4px rgba(32,194,107,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(32,194,107,0)}}
+.hero h1{font-size:clamp(52px,7.4vw,96px);margin:22px 0 10px}
+.grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 60%,#12b5b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(19px,2vw,23px);color:var(--ink2)}
+.role b{color:var(--ink)}
+.tagline{font-size:clamp(26px,3vw,36px);font-weight:700;margin:18px 0 18px}
+.lead{color:var(--ink2);max-width:600px;font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;font-weight:700;font-size:17px;transition:.25s;cursor:pointer;border:0;font-family:inherit}
+.btn.primary{color:#fff;background:linear-gradient(145deg,#4f82ff,#2a4fd6);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.18),0 12px 24px -8px rgba(42,79,214,.6)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.18),0 18px 30px -8px rgba(42,79,214,.7)}
+.btn.ghost{background:var(--bg);color:var(--ink);box-shadow:6px 6px 14px var(--sh),-6px -6px 14px var(--hl)}
+.btn.ghost:hover{box-shadow:inset 4px 4px 10px var(--sh),inset -4px -4px 10px var(--hl)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-    /* LIQUID IMAGE BASE */
-    .liquid-wrap { position: relative; overflow: hidden; }
-    .liquid-img { transition: transform 0.5s ease; will-change: transform; }
+/* Hero 3D scene */
+.scene{position:relative;aspect-ratio:1/1;width:100%;max-width:470px;margin-left:auto;perspective:1000px}
+.plate{position:absolute;inset:6%;border-radius:50%}
+.orb{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%,#ffffff 0 6%,rgba(255,255,255,.0) 22%),
+    radial-gradient(circle at 70% 80%,rgba(18,181,176,.65),transparent 55%),
+    radial-gradient(circle at 40% 40%,#7aa2ff,#4a5cff 45%,#5a2fd8 80%,#2b1a8a);
+  box-shadow:inset -18px -24px 40px rgba(20,10,80,.45),inset 10px 12px 30px rgba(255,255,255,.35),0 40px 60px -20px rgba(74,92,255,.55);
+  animation:bob 6s ease-in-out infinite}
+.orb::after{content:"";position:absolute;left:10%;right:10%;bottom:-38%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,50,120,.25),transparent)}
+@keyframes bob{50%{transform:translate(-50%,-56%)}}
+.orb .core{position:absolute;inset:0;display:grid;place-items:center}
+.orb .core svg{width:42%;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.ring{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1;border-radius:50%;
+  border:1.5px solid rgba(74,92,255,.25);transform:translate(-50%,-50%) rotateX(68deg);transform-style:preserve-3d}
+.ring.r2{width:100%;border-color:rgba(18,181,176,.22);transform:translate(-50%,-50%) rotateX(72deg) rotateY(18deg)}
+.orbit{position:absolute;inset:0;animation:spin 28s linear infinite}
+.orbit.o2{animation-duration:40s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sat{position:absolute;animation:spin 28s linear infinite reverse}
+.orbit.o2 .sat{animation-duration:40s;animation-direction:normal}
+.sat .i3d{width:58px;height:58px}
+.chipfloat{position:absolute;padding:10px 14px;border-radius:14px;font-size:14px;display:flex;gap:10px;align-items:center;white-space:nowrap;animation:bob2 7s ease-in-out infinite}
+.chipfloat b{font-size:20px;display:block;line-height:1}
+.chipfloat small{color:var(--ink3)}
+@keyframes bob2{50%{transform:translateY(-10px)}}
 
-    /* CINEMATIC HERO TUNING */
-    .hero-image {
-      filter: contrast(1.15) saturate(1.05) brightness(0.95);
-    }
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:70px}
+.stat{padding:24px 18px;text-align:center}
+.stat .n{font-size:40px;font-weight:700;line-height:1}
+.stat .l{font-size:15px;color:var(--ink3);margin-top:8px}
 
-    /* STATS REVEAL */
-    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-  </style>
+/* ---------- Section heads ---------- */
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+.kicker{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+.shead h2{font-size:clamp(34px,4.4vw,52px)}
+.shead p{color:var(--ink2);max-width:460px}
+
+/* ---------- Expertise ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{padding:30px 28px 28px;transition:transform .35s, box-shadow .35s}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-size:23px;margin:24px 0 10px}
+.card p{color:var(--ink2);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:14px;padding:5px 11px;border-radius:999px;color:var(--ink2);background:var(--bg);
+  box-shadow:inset 2px 2px 5px var(--sh),inset -2px -2px 5px var(--hl)}
+
+/* ---------- Stack ---------- */
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stack .col{padding:28px}
+.stack .col h3{display:flex;align-items:center;gap:16px;font-size:24px;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:14px;font-size:16px;
+  background:rgba(255,255,255,.7);border:1px solid #fff;box-shadow:0 4px 12px -4px rgba(31,45,80,.15);transition:.25s}
+.chip:hover{transform:translateY(-3px);box-shadow:0 10px 20px -8px rgba(31,45,80,.25)}
+.chip .i3d.xs svg{width:60%;height:60%;stroke-width:2.6}
+
+/* ---------- Highlights ---------- */
+.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.hl .item{display:flex;gap:22px;padding:26px;align-items:flex-start}
+.hl h3{font-size:21px;margin-bottom:6px}
+.hl p{color:var(--ink2);font-size:17px}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:0}
+.tl-line{position:absolute;left:31px;top:10px;bottom:10px;width:6px;border-radius:6px}
+.job{position:relative;display:grid;grid-template-columns:64px 1fr;gap:28px;margin-bottom:28px}
+.job .i3d{z-index:1}
+.job .body{padding:26px 30px}
+.job .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-size:23px}
+.job .co{color:var(--accent);font-weight:700}
+.job .when{font-size:15px;color:var(--ink3);white-space:nowrap}
+.job ul{margin-top:12px;padding-left:0;list-style:none}
+.job li{position:relative;padding-left:22px;color:var(--ink2);font-size:17px;margin:6px 0}
+.job li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(145deg,#7aa2ff,#4a5cff);box-shadow:0 2px 4px rgba(74,92,255,.4)}
+.job.now .body{outline:2px solid rgba(47,107,255,.25);outline-offset:-2px}
+.badge-now{font-size:13px;font-weight:700;color:#1a9e57;background:rgba(32,194,107,.12);padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.more{display:none}
+.timeline.open .more{display:grid}
+.toggle{display:flex;justify-content:center;margin-top:10px}
+
+/* ---------- Certs ---------- */
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cert{padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cert .code{font-size:26px;font-weight:700;margin-top:22px}
+.cert .name{color:var(--ink2);font-size:16px;margin-top:4px}
+.edu{display:flex;gap:26px;align-items:center;padding:30px;margin-top:34px}
+.edu h3{font-size:23px}
+.edu p{color:var(--ink2)}
+
+/* ---------- Contact ---------- */
+.contact{padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+.contact p{color:var(--ink2)}
+.clinks{display:grid;gap:16px}
+.clink{display:flex;align-items:center;gap:18px;padding:16px 18px;transition:.25s}
+.clink:hover{box-shadow:inset 5px 5px 12px var(--sh),inset -5px -5px 12px var(--hl)}
+.clink small{display:block;color:var(--ink3);font-size:14px}
+.clink b{font-size:18px;word-break:break-all}
+footer{padding:50px 0 40px;text-align:center;color:var(--ink3);font-size:15px}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1040px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .cards,.stack{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .hero .grid{grid-template-columns:1fr}
+  .scene{margin:10px auto 0;max-width:380px}
+  .hl,.contact{grid-template-columns:1fr}
+  .contact{padding:34px}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .cards,.stack{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:repeat(2,1fr)}
+  .job{grid-template-columns:44px 1fr;gap:16px}
+  .job .i3d{width:44px;height:44px;border-radius:14px}
+  .job .i3d .mono,.job .mono{font-size:15px}
+  .tl-line{left:19px}
+  .job .body{padding:20px}
+  .chipfloat{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
-<body class="bg-neutral-950 text-neutral-100 selection:bg-indigo-500 selection:text-white">
+<body>
 
-  <!-- CUSTOM CURSOR -->
-  <div class="cursor"></div>
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
-  <!-- STICKY NAVBAR -->
-  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-neutral-950/70 border-b border-neutral-800">
-    <div class="flex justify-between items-center px-6 md:px-24 py-4">
-      <span class="font-bold text-lg">Sumeet</span>
-      <div class="flex gap-6 text-sm text-neutral-300">
-        <a href="#" class="hover:text-white">Home</a>
-        <a href="#music" class="hover:text-white">Music</a>
-        <a href="#stats" class="hover:text-white">Stats</a>
-        <a href="#contact" class="hover:text-white">Contact</a>
-      </div>
-    </div>
-  </nav>
+<!-- Icon glyph library (original line glyphs, rendered inside 3D tiles) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-agent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="12" cy="20.5" r="2"/><path d="M6 7l3.8 3M18 7l-3.8 3M12 15v3.5"/></symbol>
+    <symbol id="g-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" stroke-dasharray="2.6 2.4" stroke-width="3.4"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" class="f"/></symbol>
+    <symbol id="g-spark" viewBox="0 0 24 24"><path class="f" d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/><path class="f" d="M19 2l.8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8z"/></symbol>
+    <symbol id="g-code" viewBox="0 0 24 24"><path d="M8 6.5L2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5M14 4l-4 16"/></symbol>
+    <symbol id="g-loop" viewBox="0 0 24 24"><path d="M6.5 8a4 4 0 1 0 0 8c3.5 0 7.5-8 11-8a4 4 0 1 1 0 8c-3.5 0-7.5-8-11-8z"/></symbol>
+    <symbol id="g-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c0-3.5 2.8-6.2 6.2-6.2s6.2 2.7 6.2 6.2"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14c2.7.2 4.7 2.4 4.7 5.2"/></symbol>
+    <symbol id="g-bot" viewBox="0 0 24 24"><rect x="4" y="7.5" width="16" height="12" rx="4"/><path d="M12 7.5V4"/><circle cx="12" cy="3.2" r="1.2" class="f"/><circle cx="9" cy="13.2" r="1.5" class="f"/><circle cx="15" cy="13.2" r="1.5" class="f"/><path d="M9.5 16.8h5M2 12.5v3M22 12.5v3"/></symbol>
+    <symbol id="g-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.3A3.9 3.9 0 0 1 17.5 18.5z"/></symbol>
+    <symbol id="g-flow" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="7" height="6" rx="2"/><rect x="14.5" y="14.5" width="7" height="6" rx="2"/><path d="M6 9.5v4a3 3 0 0 0 3 3h5.5M17 14.5v-4a3 3 0 0 0-3-3H9.5"/></symbol>
+    <symbol id="g-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></symbol>
+    <symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v5.6c0 4.8-3.2 8.6-7.5 9.9-4.3-1.3-7.5-5.1-7.5-9.9V5.8z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="g-rocket" viewBox="0 0 24 24"><path d="M14.5 4.5c2.6-1.4 5.2-1.6 6.5-1.5.1 1.3-.1 3.9-1.5 6.5L13 16l-5-5z"/><circle cx="15.5" cy="8.5" r="1.6" class="f"/><path d="M8 11l-3.5-.5L7 8h4M13 16l.5 3.5L16 17v-4M5.5 18.5c-.5-1.5.5-3 2-3.5M5.5 18.5c1.5.5 3-.5 3.5-2"/></symbol>
+    <symbol id="g-chart" viewBox="0 0 24 24"><path d="M3 20.5h18"/><rect x="4.5" y="12" width="3.6" height="6" rx="1" class="f"/><rect x="10.2" y="8" width="3.6" height="10" rx="1" class="f"/><rect x="15.9" y="4" width="3.6" height="14" rx="1" class="f"/></symbol>
+    <symbol id="g-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.5 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.5-3.8-9S9.4 5.5 12 3z"/></symbol>
+    <symbol id="g-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.3 0 3.2 6.2 1.7 6.2 5 0 1.4-1.3 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v2M12 17v2"/></symbol>
+    <symbol id="g-medal" viewBox="0 0 24 24"><path d="M8 2.5h8l-2 6h-4z"/><circle cx="12" cy="15" r="6"/><path class="f" d="M12 11.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/></symbol>
+    <symbol id="g-cap" viewBox="0 0 24 24"><path d="M12 4L1.5 9 12 14l10.5-5z"/><path d="M6 11.5v4.5c1.5 1.6 3.7 2.5 6 2.5s4.5-.9 6-2.5v-4.5M21.5 9v6"/></symbol>
+    <symbol id="g-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="g-in" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M7.5 10.5v6.5M7.5 7.3v.1M11.5 17v-6.5M11.5 13c0-1.6 1.2-2.6 2.6-2.6s2.4 1 2.4 2.6v4"/></symbol>
+    <symbol id="g-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.3-7-11.5a7 7 0 0 1 14 0c0 5.2-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="g-doc" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="g-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v3.5a5.5 5.5 0 0 1-11 0zM12 16.5v5"/></symbol>
+    <symbol id="g-bolt" viewBox="0 0 24 24"><path class="f" d="M13.5 2L4.5 13.5H11L10 22l9-11.5h-6.5z"/></symbol>
+    <symbol id="g-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="3.75"/></symbol>
+    <symbol id="g-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8" r="2.3"/><path d="M6 7.3v9.4M18 10.3c0 4-5 3.5-10.6 7"/></symbol>
+    <symbol id="g-web" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M2.5 8.5h19"/><circle cx="5.5" cy="6.2" r=".6" class="f"/><circle cx="7.6" cy="6.2" r=".6" class="f"/><path d="M7 13h10M7 16.5h6"/></symbol>
+    <symbol id="g-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="g-snake" viewBox="0 0 24 24"><path d="M12 3c-3 0-4.5 1.2-4.5 3.2V9h5M12 21c3 0 4.5-1.2 4.5-3.2V15h-5"/><path d="M7.5 9H5.3C3.6 9 2.5 10.4 2.5 12.3S3.6 15 5.3 15H7.5v-2.2c0-1.6 1.2-2.8 2.8-2.8h3.4c1.6 0 2.8 1.2 2.8 2.8V15"/><path d="M16.5 15h2.2c1.7 0 2.8-1.3 2.8-3.2S20.4 9 18.7 9H16.5"/></symbol>
+    <symbol id="g-cup" viewBox="0 0 24 24"><path d="M4.5 9.5h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.7M8 2.5c-1 1.2 1 2 0 3.5M12 2.5c-1 1.2 1 2 0 3.5"/></symbol>
+    <symbol id="g-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol>
+    <symbol id="g-brief" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="3"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M2.5 12.5h19"/></symbol>
+    <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="g-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  </defs>
+</svg>
 
-  <!-- HERO SECTION -->
-  <section class="min-h-screen flex items-center px-6 md:px-24 pt-28">
-    <div class="grid md:grid-cols-2 gap-16 items-center w-full">
+<!-- NAV -->
+<nav class="glass" id="nav">
+  <a class="logo" href="#top"><span class="i3d p-blue mono"><span>SS</span></span>Sumeet Sarangi</a>
+  <a class="link" href="#expertise">Expertise</a>
+  <a class="link" href="#stack">Stack</a>
+  <a class="link" href="#impact">Impact</a>
+  <a class="link" href="#experience">Experience</a>
+  <a class="link" href="#certs">Certifications</a>
+  <a class="link cta" href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
       <div>
-        <p class="text-indigo-400 tracking-widest uppercase mb-6">Creative Technologist • Artist</p>
-        <h1 class="text-6xl md:text-8xl font-extrabold leading-tight">
-          Sumeet<br />Sarangi
-        </h1>
-        <p class="mt-6 max-w-xl text-neutral-400 text-xl leading-relaxed">
-          Building AI-first digital experiences and releasing original music as <span class="text-indigo-400 font-semibold">SQUBE</span>.
-        </p>
-        <div class="mt-10 flex gap-4">
-          <a href="#music" class="px-7 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 transition">Explore Music</a>
-          <a href="#contact" class="px-7 py-3 rounded-xl border border-neutral-700 hover:border-neutral-500 transition">Contact</a>
+        <span class="eyebrow glass"><span class="dot"></span>Principal Engineer · Agent Architect @ Takeda · Bengaluru</span>
+        <h1>Sumeet <span class="grad">Sarangi</span></h1>
+        <p class="role"><b>Enterprise Agentic AI Architect</b> · Agentic Process Automation Lead</p>
+        <p class="tagline">From automation to autonomy.</p>
+        <p class="lead">15+ years across RPA, Power Platform, intelligent automation, enterprise integration and Agentic AI. I design multi-agent systems on Microsoft Copilot Studio and Azure AI Foundry, with human-in-the-loop controls, reusable integration patterns and production-grade governance.</p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">Let’s talk <svg><use href="#g-arrow"/></svg></a>
+          <a class="btn ghost" href="#experience">View experience</a>
         </div>
       </div>
-      
-  </section>
 
-  <!-- ABOUT SECTION -->
-  <section class="px-6 md:px-20 py-24 bg-neutral-900">
-    <h2 class="text-4xl font-bold mb-6">About Me</h2>
-    <p class="max-w-3xl text-neutral-400 text-lg leading-relaxed">
-      I’m a Bangalore‑based Solution Architect who loves building powerful things without heavy code. 
-      From AI‑generated UI, no‑code web apps, cinematic edits, to rap music and visuals — I live at the intersection of creativity and technology.
-      <br /><br />
-      My focus is simple: <span class="text-indigo-400">turn complex ideas into elegant digital experiences.</span>
-    </p>
-  </section>
-
-  <!-- MUSIC SECTION -->
-  <section id="music" class="px-6 md:px-24 py-28 bg-neutral-900">
-    <div class="flex items-center gap-4 mb-6">
-      <h2 class="text-5xl font-bold">Music • SQUBE</h2>
-      <span class="px-4 py-1 text-sm rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500">Latest Drop</span>
-    </div>
-    <p class="text-neutral-400 mb-12 max-w-2xl text-lg">
-      Independent rap releases focused on mood, rhythm, and visual identity.
-    </p>
-    <div class="grid md:grid-cols-2 gap-8">
-      <a href="https://artists.spotify.com/c/artist/2ydI5qIvBgv6BZ3hDiGjcc/profile/overview" target="_blank"
-         class="group p-8 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-600/20 border border-neutral-800 hover:border-green-400 transition">
-        <h3 class="text-3xl font-semibold mb-3">Spotify</h3>
-        <p class="text-neutral-400">Official releases and listeners.</p>
-      </a>
-      <a href="https://www.youtube.com/@SQUBE" target="_blank"
-         class="group p-8 rounded-2xl bg-gradient-to-br from-red-500/20 to-pink-600/20 border border-neutral-800 hover:border-red-400 transition">
-        <h3 class="text-3xl font-semibold mb-3">YouTube</h3>
-        <p class="text-neutral-400">Music videos & visuals.</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- STATS SECTION -->
-  <section id="stats" class="px-6 md:px-24 py-28">
-    <h2 class="text-5xl font-bold mb-12">Artist Presence</h2>
-    <div class="grid md:grid-cols-3 gap-8">
-      <div class="p-8 rounded-2xl bg-neutral-900 reveal">
-        <h3 class="text-4xl font-bold text-green-400">Spotify</h3>
-        <p class="mt-2 text-neutral-400">Releases & listeners</p>
-      </div>
-      <div class="p-8 rounded-2xl bg-neutral-900 reveal">
-        <h3 class="text-4xl font-bold text-red-400">YouTube</h3>
-        <p class="mt-2 text-neutral-400">Videos & visuals</p>
-      </div>
-      <div class="p-8 rounded-2xl bg-neutral-900 reveal">
-        <h3 class="text-4xl font-bold text-indigo-400">Independent</h3>
-        <p class="mt-2 text-neutral-400">Self‑released</p>
+      <div class="scene" aria-hidden="true">
+        <div class="plate neu-in"></div>
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="orb"><div class="core"><svg viewBox="0 0 24 24"><use href="#g-agent"/></svg></div></div>
+        <div class="orbit">
+          <div class="sat" style="left:calc(50% - 29px);top:-2%"><span class="i3d p-violet"><svg><use href="#g-spark"/></svg></span></div>
+          <div class="sat" style="left:calc(50% - 29px);bottom:-2%"><span class="i3d p-teal"><svg><use href="#g-flow"/></svg></span></div>
+        </div>
+        <div class="orbit o2">
+          <div class="sat" style="left:2%;top:calc(50% - 29px)"><span class="i3d p-orange"><svg><use href="#g-bot"/></svg></span></div>
+          <div class="sat" style="right:2%;top:calc(50% - 29px)"><span class="i3d p-sky"><svg><use href="#g-cloud"/></svg></span></div>
+        </div>
+        <div class="chipfloat glass" style="left:-8%;top:14%"><span class="i3d xs p-green"><svg><use href="#g-chart"/></svg></span><div><b>30+</b><small>bots in year one</small></div></div>
+        <div class="chipfloat glass" style="right:-6%;bottom:12%;animation-delay:-3s"><span class="i3d xs p-gold"><svg><use href="#g-coin"/></svg></span><div><b>$1M+</b><small>deals won</small></div></div>
       </div>
     </div>
-  </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="px-6 md:px-20 py-24 text-center">
-    <h2 class="text-4xl font-bold mb-6">Let’s Build Something</h2>
-    <p class="text-neutral-400 mb-10">Have an idea or collab in mind?</p>
-    <a href="mailto:your@email.com" class="inline-block px-10 py-4 rounded-2xl bg-indigo-500 hover:bg-indigo-600 transition text-lg">Contact Me</a>
-  </section>
+    <div class="stats">
+      <div class="stat neu rv"><div class="n grad" data-count="15">15+</div><div class="l">Years in IT</div></div>
+      <div class="stat neu rv"><div class="n grad" data-count="8">8+</div><div class="l">Years Power Platform</div></div>
+      <div class="stat neu rv"><div class="n grad" data-count="3">3+</div><div class="l">Years Agentic AI</div></div>
+      <div class="stat neu rv"><div class="n grad" data-count="30">30+</div><div class="l">Bots across 6 countries</div></div>
+      <div class="stat neu rv"><div class="n grad" data-count="20">20</div><div class="l">Developers led</div></div>
+      <div class="stat neu rv"><div class="n grad">$1M+</div><div class="l">Pre-sales closures</div></div>
+    </div>
+  </div>
+</header>
 
-  <!-- FOOTER -->
-  <footer class="px-6 md:px-20 py-10 border-t border-neutral-800 text-neutral-500 text-sm">
-    © 2026 Sumeet Sarangi.
-  </footer>
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><div class="kicker">Core expertise</div><h2>What I build</h2></div>
+      <p>Agents, workflows and the guardrails around them, from first workshop to governed production rollout.</p>
+    </div>
+    <div class="cards">
+      <article class="card neu rv">
+        <span class="i3d p-violet"><svg><use href="#g-agent"/></svg></span>
+        <h3>Agentic &amp; Multi-Agent Architecture</h3>
+        <p>Autonomous agents and multi-agent orchestration with evaluation and human-in-the-loop by design.</p>
+        <div class="tags"><span class="tag">Copilot Studio</span><span class="tag">M365 Agent Builder</span><span class="tag">Copilot Cowork skills</span><span class="tag">MCP</span><span class="tag">Agent evaluation</span></div>
+      </article>
+      <article class="card neu rv">
+        <span class="i3d p-orange"><svg><use href="#g-gear"/></svg></span>
+        <h3>Automation &amp; RPA</h3>
+        <p>Hyperautomation that blends bots, flows and APIs, including unattended and hosted RPA at scale.</p>
+        <div class="tags"><span class="tag">Power Automate Cloud</span><span class="tag">PA Desktop</span><span class="tag">UiPath</span><span class="tag">Blue Prism</span><span class="tag">Hosted RPA</span><span class="tag">Selenium</span></div>
+      </article>
+      <article class="card neu rv">
+        <span class="i3d p-sky"><svg><use href="#g-spark"/></svg></span>
+        <h3>AI, LLM &amp; Azure</h3>
+        <p>LLM integration and orchestration on Azure with document understanding and serverless glue.</p>
+        <div class="tags"><span class="tag">Azure AI Foundry</span><span class="tag">AI Studio</span><span class="tag">AI Builder</span><span class="tag">Document Intelligence</span><span class="tag">Functions</span><span class="tag">Logic Apps</span></div>
+      </article>
+      <article class="card neu rv">
+        <span class="i3d p-teal"><svg><use href="#g-code"/></svg></span>
+        <h3>Development &amp; Integration</h3>
+        <p>Secure, permission-aware integration with the business systems agents need to act on.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span><span class="tag">OAuth · SSO · RBAC</span><span class="tag">Dataverse</span><span class="tag">Dynamics 365</span><span class="tag">SharePoint</span></div>
+      </article>
+      <article class="card neu rv">
+        <span class="i3d p-green"><svg><use href="#g-loop"/></svg></span>
+        <h3>DevOps &amp; Governance</h3>
+        <p>ALM, CI/CD and source control so low-code and agent solutions ship safely and repeatably.</p>
+        <div class="tags"><span class="tag">Power Platform ALM</span><span class="tag">Power Apps CLI</span><span class="tag">Azure DevOps</span><span class="tag">GitHub Actions</span><span class="tag">Monitoring</span></div>
+      </article>
+      <article class="card neu rv">
+        <span class="i3d p-pink"><svg><use href="#g-team"/></svg></span>
+        <h3>Leadership &amp; Delivery</h3>
+        <p>Solution architecture, pre-sales and team building, turning business goals into adoption.</p>
+        <div class="tags"><span class="tag">Solution architecture</span><span class="tag">Feasibility</span><span class="tag">Workshops</span><span class="tag">Pre-sales</span><span class="tag">Mentoring</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <!-- SCRIPTS (SINGLE SAFE BLOCK) -->
-  <script>
-    // NAVBAR SCROLL
-    let lastScroll = 0;
-    const nav = document.querySelector('nav');
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><div class="kicker">Toolbox</div><h2>Technology stack</h2></div>
+      <p>The platforms I architect on every day, across agentic AI, Azure and the Power Platform.</p>
+    </div>
+    <div class="stack">
+      <div class="col glass rv">
+        <h3><span class="i3d sm p-violet"><svg><use href="#g-agent"/></svg></span>Agentic AI</h3>
+        <div class="chips">
+          <span class="chip"><span class="i3d xs p-orange"><svg><use href="#g-spark"/></svg></span>Claude</span>
+          <span class="chip"><span class="i3d xs p-slate"><svg><use href="#g-code"/></svg></span>Claude Code</span>
+          <span class="chip"><span class="i3d xs p-violet"><svg><use href="#g-loop"/></svg></span>Cowork</span>
+          <span class="chip"><span class="i3d xs p-teal"><svg><use href="#g-spark"/></svg></span>OpenAI Codex</span>
+          <span class="chip"><span class="i3d xs p-sky"><svg><use href="#g-db"/></svg></span>OpenAI Vector Stores</span>
+          <span class="chip"><span class="i3d xs p-pink"><svg><use href="#g-bot"/></svg></span>Copilot Studio</span>
+          <span class="chip"><span class="i3d xs p-blue"><svg><use href="#g-app"/></svg></span>M365 Agents</span>
+          <span class="chip"><span class="i3d xs p-green"><svg><use href="#g-plug"/></svg></span>MCP</span>
+        </div>
+      </div>
+      <div class="col glass rv">
+        <h3><span class="i3d sm p-blue"><svg><use href="#g-cloud"/></svg></span>Azure</h3>
+        <div class="chips">
+          <span class="chip"><span class="i3d xs p-blue"><svg><use href="#g-spark"/></svg></span>Azure AI Foundry</span>
+          <span class="chip"><span class="i3d xs p-sky"><svg><use href="#g-cloud"/></svg></span>Azure AI Services</span>
+          <span class="chip"><span class="i3d xs p-violet"><svg><use href="#g-flow"/></svg></span>Prompt Flow</span>
+          <span class="chip"><span class="i3d xs p-gold"><svg><use href="#g-bolt"/></svg></span>Azure Functions</span>
+          <span class="chip"><span class="i3d xs p-teal"><svg><use href="#g-flow"/></svg></span>Logic Apps</span>
+          <span class="chip"><span class="i3d xs p-blue"><svg><use href="#g-loop"/></svg></span>Azure DevOps</span>
+          <span class="chip"><span class="i3d xs p-slate"><svg><use href="#g-branch"/></svg></span>Git</span>
+          <span class="chip"><span class="i3d xs p-red"><svg><use href="#g-doc"/></svg></span>Document Intelligence</span>
+        </div>
+      </div>
+      <div class="col glass rv">
+        <h3><span class="i3d sm p-orange"><svg><use href="#g-app"/></svg></span>Power Platform &amp; Dev</h3>
+        <div class="chips">
+          <span class="chip"><span class="i3d xs p-pink"><svg><use href="#g-app"/></svg></span>Power Apps</span>
+          <span class="chip"><span class="i3d xs p-blue"><svg><use href="#g-flow"/></svg></span>Power Automate</span>
+          <span class="chip"><span class="i3d xs p-green"><svg><use href="#g-db"/></svg></span>Dataverse</span>
+          <span class="chip"><span class="i3d xs p-violet"><svg><use href="#g-web"/></svg></span>Power Pages</span>
+          <span class="chip"><span class="i3d xs p-red"><svg><use href="#g-bot"/></svg></span>UiPath</span>
+          <span class="chip"><span class="i3d xs p-sky"><svg><use href="#g-bot"/></svg></span>Blue Prism</span>
+          <span class="chip"><span class="i3d xs p-gold"><svg><use href="#g-snake"/></svg></span>Python</span>
+          <span class="chip"><span class="i3d xs p-orange"><svg><use href="#g-cup"/></svg></span>Java</span>
+          <span class="chip"><span class="i3d xs p-green"><svg><use href="#g-phone"/></svg></span>Android</span>
+          <span class="chip"><span class="i3d xs p-slate"><svg><use href="#g-gear"/></svg></span>Dynamics 365</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    window.addEventListener('scroll', () => {
-      const current = window.pageYOffset;
-      if (current > lastScroll) nav.classList.add('nav-hidden');
-      else nav.classList.remove('nav-hidden');
-      lastScroll = current;
-    });
+<!-- IMPACT -->
+<section id="impact">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><div class="kicker">Highlights</div><h2>Leadership &amp; impact</h2></div>
+      <p>Outcomes from building automation programs and agent platforms across global enterprises.</p>
+    </div>
+    <div class="hl">
+      <div class="item glass rv"><span class="i3d p-violet"><svg><use href="#g-agent"/></svg></span><div><h3>Enterprise agentic AI</h3><p>Architecting production-oriented agents and multi-agent solutions across Copilot Studio, Azure AI Foundry, Microsoft 365 and line-of-business systems.</p></div></div>
+      <div class="item glass rv"><span class="i3d p-orange"><svg><use href="#g-gear"/></svg></span><div><h3>Hyperautomation</h3><p>Combined RPA, Power Automate, APIs and AI capabilities; led the UiPath-to-Power Automate Desktop migration and unattended / Hosted RPA setup.</p></div></div>
+      <div class="item glass rv"><span class="i3d p-teal"><svg><use href="#g-globe"/></svg></span><div><h3>Global RPA scale</h3><p>Established a Global RPA Center of Excellence, scaling from 0 to 30+ bots within one year across six countries with a 10+ member team.</p></div></div>
+      <div class="item glass rv"><span class="i3d p-green"><svg><use href="#g-chart"/></svg></span><div><h3>Automation outcomes</h3><p>Delivered 15+ Blue Prism and UiPath automations, cutting processing time by 50%.</p></div></div>
+      <div class="item glass rv"><span class="i3d p-gold"><svg><use href="#g-coin"/></svg></span><div><h3>Commercial impact</h3><p>Contributed to $1M+ in closed deals through enterprise solutioning, technical demos, POCs and AI / Power Platform pre-sales.</p></div></div>
+      <div class="item glass rv"><span class="i3d p-pink"><svg><use href="#g-team"/></svg></span><div><h3>People leadership</h3><p>Managed a 20-developer team with technical direction, mentoring, performance evaluation and executive reporting.</p></div></div>
+    </div>
+  </div>
+</section>
 
-    // CUSTOM CURSOR
-    const cursor = document.querySelector('.cursor');
-    window.addEventListener('mousemove', e => {
-      cursor.style.top = e.clientY + 'px';
-      cursor.style.left = e.clientX + 'px';
-    });
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><div class="kicker">Career</div><h2>Professional experience</h2></div>
+      <p>Fifteen years, nine organisations: from software and device engineering to RPA, Power Platform and agent architecture.</p>
+    </div>
 
-    // LIQUID IMAGE HOVER
-    document.querySelectorAll('.liquid-wrap').forEach(wrap => {
-      const img = wrap.querySelector('.liquid-img');
-      wrap.addEventListener('mousemove', e => {
-        const r = wrap.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) / 20;
-        const y = (e.clientY - r.top - r.height / 2) / 20;
-        img.style.transform = `scale(1.08) translate(${x}px, ${y}px)`;
+    <div class="timeline" id="timeline">
+      <div class="tl-line neu-in"></div>
+
+      <div class="job now rv">
+        <span class="i3d p-blue mono"><span>T</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Principal Engineer – Agent Architect <span class="badge-now">Current</span></h3><span class="when">Sep 2025 – Present · Bengaluru</span></div>
+          <div class="co">Takeda</div>
+          <ul>
+            <li>Lead agent-centric transformation, architecting and deploying enterprise agents on Microsoft Copilot Studio and Azure AI Foundry.</li>
+            <li>Build and extend Microsoft 365 agents, enhancing Agent Builder solutions with knowledge sources, tools and enterprise integrations.</li>
+            <li>Design and publish reusable Copilot Cowork skills for cross-department reuse and faster agent deployment.</li>
+            <li>Explore Claude, Copilot Cowork and Copilot Studio Code Apps for agent-assisted knowledge work and code-first app experiences.</li>
+            <li>Architect multi-agent orchestration across M365, Azure AI Foundry and line-of-business systems; integrate MCP servers and connectors for permission-aware data access.</li>
+            <li>Govern delivery with Power Apps CLI, Git, Azure DevOps CI/CD and Power Platform ALM; align stakeholders on adoption roadmaps.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job rv">
+        <span class="i3d p-violet mono"><span>N</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Senior Technical Lead – Agent &amp; Solution Architect</h3><span class="when">Sep 2023 – Sep 2025 · Bengaluru</span></div>
+          <div class="co">Nous Infosystems</div>
+          <ul>
+            <li>Led customer-facing solutioning, demos and POCs; contributed to $1M+ in closed deals via Power Apps, AI Builder and Copilot Studio pre-sales.</li>
+            <li>Designed Copilot Studio agent architectures with autonomous patterns, human-in-the-loop workflows, multi-turn evaluation and Cowork deployments.</li>
+            <li>Built reusable accelerators and integration patterns; spearheaded UiPath-to-PAD migration and Hosted RPA infrastructure.</li>
+            <li>Led Power Platform deployments with Azure CI/CD and ALM; managed and mentored a 20-developer team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job rv">
+        <span class="i3d p-slate mono"><span>S</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Senior Technical Consultant</h3><span class="when">Mar 2023 – Aug 2023 · Bengaluru</span></div>
+          <div class="co">Sony</div>
+          <ul><li>Improved application and automation performance; ran knowledge-sharing workshops and built technical learning materials.</li></ul>
+        </div>
+      </div>
+
+      <div class="job rv">
+        <span class="i3d p-teal mono"><span>K</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Technical Manager</h3><span class="when">Oct 2021 – Feb 2023 · Bengaluru</span></div>
+          <div class="co">KPI Partners</div>
+          <ul>
+            <li>Led end-to-end delivery of multiple enterprise Power Apps and Power Automate projects.</li>
+            <li>Trained junior developers and created reusable process documentation and integration templates.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job rv">
+        <span class="i3d p-orange mono"><span>P</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Senior Consultant 2 – Power Platform</h3><span class="when">Dec 2019 – Oct 2021 · Bengaluru</span></div>
+          <div class="co">PwC</div>
+          <ul>
+            <li>Designed end-to-end Power Apps and Power Automate solutions; led enterprise pre-sales, POCs and solution architecture.</li>
+            <li>Established Power Automate Desktop RPA infrastructure with unattended bots and Hosted RPA.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job more rv">
+        <span class="i3d p-sky mono"><span>NN</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Lead RPA Developer</h3><span class="when">Oct 2017 – Dec 2019 · Bengaluru</span></div>
+          <div class="co">Novo Nordisk</div>
+          <ul>
+            <li>Established and led a Global RPA CoE, scaling 0 → 30+ bots in one year across six countries; managed a 10+ member team.</li>
+            <li>Delivered 15+ Blue Prism and UiPath automations, reducing execution time by 50%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job more rv">
+        <span class="i3d p-pink mono"><span>TCS</span></span>
+        <div class="body neu">
+          <div class="top"><h3>IT Analyst</h3><span class="when">Jan 2016 – Oct 2017 · Bengaluru</span></div>
+          <div class="co">Tata Consultancy Services</div>
+          <ul><li>Delivered automation using Selenium and UiPath across cross-functional projects.</li></ul>
+        </div>
+      </div>
+
+      <div class="job more rv">
+        <span class="i3d p-gold mono"><span>A</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Device Engineer</h3><span class="when">Jul 2013 – Jan 2016 · Coimbatore</span></div>
+          <div class="co">Amazon</div>
+          <ul><li>Device failure analysis, test automation strategy and quality validation; reduced defects through design-phase validation.</li></ul>
+        </div>
+      </div>
+
+      <div class="job more rv">
+        <span class="i3d p-green mono"><span>C</span></span>
+        <div class="body neu">
+          <div class="top"><h3>Programmer Analyst</h3><span class="when">Apr 2011 – May 2013 · Coimbatore</span></div>
+          <div class="co">Cognizant</div>
+          <ul><li>Software development and client requirement analysis supporting scalable product deployment.</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="toggle"><button class="btn ghost" id="tlBtn">Show earlier roles</button></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><div class="kicker">Credentials</div><h2>Microsoft certified</h2></div>
+      <p>Certified across agentic AI and the full Power Platform track.</p>
+    </div>
+    <div class="certs">
+      <div class="cert neu rv"><span class="i3d p-violet"><svg><use href="#g-medal"/></svg></span><div class="code">AB-620</div><div class="name">Copilot Studio · Agentic AI</div></div>
+      <div class="cert neu rv"><span class="i3d p-blue"><svg><use href="#g-medal"/></svg></span><div class="code">PL-600</div><div class="name">Power Platform Solution Architect</div></div>
+      <div class="cert neu rv"><span class="i3d p-teal"><svg><use href="#g-medal"/></svg></span><div class="code">PL-500</div><div class="name">Power Automate RPA Developer</div></div>
+      <div class="cert neu rv"><span class="i3d p-orange"><svg><use href="#g-medal"/></svg></span><div class="code">PL-200</div><div class="name">Power Platform Functional Consultant</div></div>
+      <div class="cert neu rv"><span class="i3d p-pink"><svg><use href="#g-medal"/></svg></span><div class="code">PL-100</div><div class="name">Power Platform App Maker</div></div>
+      <div class="cert neu rv"><span class="i3d p-green"><svg><use href="#g-medal"/></svg></span><div class="code">PL-900</div><div class="name">Power Platform Fundamentals</div></div>
+      <div class="cert neu rv"><span class="i3d p-sky"><svg><use href="#g-app"/></svg></span><div class="code">Developer</div><div class="name">PowerApps Developer · 2024</div></div>
+      <div class="cert neu rv"><span class="i3d p-gold"><svg><use href="#g-app"/></svg></span><div class="code">Basics</div><div class="name">PowerApps Basics · 2021</div></div>
+    </div>
+
+    <div class="edu glass rv">
+      <span class="i3d p-blue"><svg><use href="#g-cap"/></svg></span>
+      <div><div class="kicker" style="margin-bottom:4px">Education</div><h3>Bachelor of Technology (Minor in Civil)</h3><p>KIIT University, Bhubaneswar · 2010 · CGPA 7.78</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact glass rv">
+      <div>
+        <div class="kicker">Contact</div>
+        <h2>Let’s build what’s next, <span class="grad">autonomously.</span></h2>
+        <p>Open to conversations on enterprise agent strategy, multi-agent architecture, automation CoEs and Power Platform modernisation.</p>
+      </div>
+      <div class="clinks">
+        <a class="clink neu" href="mailto:SumeetSarangi3@gmail.com"><span class="i3d sm p-red"><svg><use href="#g-mail"/></svg></span><span><small>Email</small><b>SumeetSarangi3@gmail.com</b></span></a>
+        <a class="clink neu" href="https://linkedin.com/in/sumeetsarangi" target="_blank" rel="noopener"><span class="i3d sm p-blue"><svg><use href="#g-in"/></svg></span><span><small>LinkedIn</small><b>in/sumeetsarangi</b></span></a>
+        <div class="clink neu"><span class="i3d sm p-teal"><svg><use href="#g-pin"/></svg></span><span><small>Location</small><b>Bengaluru, India</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Sumeet Sarangi · Enterprise Agentic AI Architect · From automation to autonomy.</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+  // Count-up stats
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, suf = el.textContent.replace(/[0-9]/g, '');
+    let t0; const step = t => { t0 ??= t; const p = Math.min((t - t0) / 1200, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); cio.unobserve(el);
+  }), { threshold: .6 });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  // Timeline toggle
+  const tl = document.getElementById('timeline'), tb = document.getElementById('tlBtn');
+  tb.onclick = () => { tl.classList.toggle('open'); tb.textContent = tl.classList.contains('open') ? 'Show fewer roles' : 'Show earlier roles';
+    tl.querySelectorAll('.more').forEach(el => el.classList.add('in')); };
+
+  // Active nav link
+  const links = [...document.querySelectorAll('nav a.link')];
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => sio.observe(s));
+
+  // Subtle 3D tilt on cards (pointer devices)
+  if (matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.card, .cert, .hl .item').forEach(c => {
+      c.addEventListener('mousemove', ev => {
+        const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-6px)`;
       });
-      wrap.addEventListener('mouseleave', () => {
-        img.style.transform = 'scale(1) translate(0,0)';
-      });
+      c.addEventListener('mouseleave', () => c.style.transform = '');
     });
-
-    // SCROLL REVEAL
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('active');
-      });
-    }, { threshold: 0.2 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
+  }
+</script>
 </body>
 </html>
