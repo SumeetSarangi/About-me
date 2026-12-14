@@ -131,6 +131,10 @@ nav a.link:hover,nav a.link.on{color:var(--ink);background:rgba(255,255,255,.8);
 .role{font-size:clamp(19px,2vw,23px);color:var(--ink2)}
 .role b{color:var(--ink)}
 .tagline{font-size:clamp(26px,3vw,36px);font-weight:700;margin:18px 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:14px;font-weight:700;font-size:16px}
+.pill .i3d.xs svg{width:60%;height:60%;stroke-width:2.6}
+.mission{font-size:20px;font-weight:700;color:var(--accent);margin:-6px 0 16px}
 .lead{color:var(--ink2);max-width:600px;font-size:19px}
 .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:16px;font-weight:700;font-size:17px;transition:.25s;cursor:pointer;border:0;font-family:inherit}
@@ -344,7 +348,13 @@ footer{padding:50px 0 40px;text-align:center;color:var(--ink3);font-size:15px}
         <span class="eyebrow glass"><span class="dot"></span>Principal Engineer · Agent Architect @ Takeda · Bengaluru</span>
         <h1>Sumeet <span class="grad">Sarangi</span></h1>
         <p class="role"><b>Enterprise Agentic AI Architect</b> · Agentic Process Automation Lead</p>
+        <div class="pills">
+          <span class="pill glass"><span class="i3d xs p-violet"><svg><use href="#g-agent"/></svg></span>Agent-First Architect</span>
+          <span class="pill glass"><span class="i3d xs p-sky"><svg><use href="#g-spark"/></svg></span>AI is the New UI</span>
+          <span class="pill glass"><span class="i3d xs p-gold"><svg><use href="#g-coin"/></svg></span>$10M+ Sales Value Delivered 💡</span>
+        </div>
         <p class="tagline">From automation to autonomy.</p>
+        <p class="mission">Building the Next Generation of Intelligent Agents &amp; Conversational Experiences 🚀</p>
         <p class="lead">15+ years across RPA, Power Platform, intelligent automation, enterprise integration and Agentic AI. I design multi-agent systems on Microsoft Copilot Studio and Azure AI Foundry, with human-in-the-loop controls, reusable integration patterns and production-grade governance.</p>
         <div class="btns">
           <a class="btn primary" href="#contact">Let’s talk <svg><use href="#g-arrow"/></svg></a>
